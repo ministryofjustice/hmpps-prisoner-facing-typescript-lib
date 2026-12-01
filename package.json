@@ -22,7 +22,8 @@
   "workspaces": [
     "packages/prisoner-auth",
     "packages/prisoner-facing-components",
-    "packages/prisoner-facing-services-utilities"
+    "packages/prisoner-facing-services-utilities",
+    "packages/prisoner-facing-web-analytics"
   ],
   "engines": {
     "node": "24"
