@@ -36,6 +36,7 @@
     "@ministryofjustice/hmpps-audit-client": "^2.2.0"
   },
   "devDependencies": {
-    "@types/bunyan": "1.8.11"
+    "@types/bunyan": "1.8.11",
+    "aws-sdk-client-mock": "4.1.0"
   }
 }

@@ -6,11 +6,11 @@ import { WebAnalyticsConfig } from './types/WebAnalyticsConfig'
 export default class AnalyticsClient {
   private snsClient: SNSClient
 
-  private commonArn?: string
+  private commonArn: string
 
-  private analyticsArn?: string
+  private analyticsArn: string
 
-  private auditArn?: string
+  private auditArn: string
 
   private enabled: boolean
 
