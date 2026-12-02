@@ -24,8 +24,8 @@ const DEFAULT_CONFIG = {
 }
 
 const createAnalyticsService = (
-  config: WebAnalyticsConfig = DEFAULT_CONFIG,
   logger: Logger | Console = console,
+  config: WebAnalyticsConfig = DEFAULT_CONFIG,
 ): AnalyticsService => {
   const analyticsClient = new AnalyticsClient(config, logger)
   return new AnalyticsService(analyticsClient)
