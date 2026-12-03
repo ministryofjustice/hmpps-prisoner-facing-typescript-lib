@@ -23,6 +23,25 @@ const DEFAULT_CONFIG = {
   auditArn: get('PFS_SNS_AUDIT_ARN', '', true),
 }
 
+/**
+ * Factory method that creates the AnalyticsService.
+ *
+ * Defaults to using the following environment variables when no config is provided
+ * - `PFS_WEB_ANALYTICS_ENABLED`: Controls whether the client is able to send analytics to SNS (default = false)
+ * - `PFS_SNS_COMMON_ARN`: ARN of the common SNS queue, used to send events to Analytics and Audit
+ * - `PFS_SNS_ANALYTICS_ARN`: ARN of the analytics SNS queue, used to send events to Analytics only
+ * - `PFS_SNS_AUDIT_ARN`: ARN of the audit SNS queue, used to send events to Audit only
+ *
+ *
+ * @example
+ * // Configure from environment variables
+ * const analyticsClient = createAnalyticsService(logger)
+ *
+ *
+ * @example
+ * // Configure with explicit config
+ * const analyticsClient = createAnalyticsService(logger, config)
+ */
 const createAnalyticsService = (
   logger: Logger | Console = console,
   config: WebAnalyticsConfig = DEFAULT_CONFIG,
