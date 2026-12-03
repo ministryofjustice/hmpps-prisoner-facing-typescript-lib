@@ -111,7 +111,7 @@ export default class PrisonerAuth {
     this.onLoginSuccessCallback = options.onLoginSuccessCallback ?? nullOnLoginSuccessCallback
     this.clientId = options.clientId
     this.clientSecret = options.clientSecret
-    this.scope = options.scope ?? ['user.basic.read', 'user.establishment.read', 'user.booking.read']
+    this.scope = options.scope ?? ['user.basic.read', 'user.establishment.read']
     this.nonce = options.nonce ?? true
     this.tokenMinimumLifespan = options.tokenMinimumLifespan
     this.tokenFetcher = options.tokenFetcher ?? tokenFetcher

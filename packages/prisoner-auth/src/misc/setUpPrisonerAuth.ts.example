@@ -19,6 +19,7 @@ const prisonerAuth = new PrisonerAuth({
   clientId: 'VALUE_HERE',
   clientSecret: 'VALUE_HERE',
   tokenMinimumLifespan: minutes(5),
+  scope: ['user.basic.read', 'user.establishment.read'],
 })
 
 passport.use('prisoner-auth', prisonerAuth.passportStrategy())
