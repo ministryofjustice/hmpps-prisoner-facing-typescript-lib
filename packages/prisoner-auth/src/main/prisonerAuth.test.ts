@@ -52,7 +52,7 @@ describe('PrisonerAuth', () => {
 
     it('sets a default scope of all read only scopes when no scopes given', () => {
       const prisonerAuth = new PrisonerAuth(options)
-      expect(prisonerAuth.scope).toEqual(['user.basic.read', 'user.establishment.read', 'user.booking.read'])
+      expect(prisonerAuth.scope).toEqual(['user.basic.read', 'user.establishment.read'])
     })
   })
 

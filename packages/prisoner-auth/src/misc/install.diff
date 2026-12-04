@@ -7,7 +7,7 @@ index eddaa67..7b8ed99 100644
  import errorHandler from './errorHandler'
  import { appInsightsMiddleware } from './utils/azureAppInsights'
 -import authorisationMiddleware from './middleware/authorisationMiddleware'
- 
+
 -import setUpAuthentication from './middleware/setUpAuthentication'
 +import setUpPrisonerAuth from './middleware/setUpPrisonerAuth'
  import setUpCsrf from './middleware/setUpCsrf'
@@ -24,9 +24,9 @@ index eddaa67..7b8ed99 100644
 +  app.use(setUpPrisonerAuth())
    app.use(setUpCsrf())
 -  app.use(setUpCurrentUser())
- 
+
    app.use(routes(services))
- 
+
 diff --git a/server/interfaces/hmppsUser.ts b/server/interfaces/hmppsUser.ts
 index f0a6dd2..8c01550 100644
 --- a/server/interfaces/hmppsUser.ts
@@ -36,13 +36,13 @@ index f0a6dd2..8c01550 100644
 +import { LaunchpadUser } from '@ministryofjustice/hmpps-prisoner-auth'
 +
 +export type AuthSource = 'nomis' | 'delius' | 'external' | 'azuread' | 'prisoner-auth'
- 
+
  /**
   * These are the details that all user types share.
 @@ -57,4 +59,4 @@ export interface AzureADUser extends BaseUser {
    authSource: 'azuread'
  }
- 
+
 -export type HmppsUser = PrisonUser | ProbationUser | ExternalUser | AzureADUser
 +export type HmppsUser = PrisonUser | ProbationUser | ExternalUser | AzureADUser | LaunchpadUser
 diff --git a/server/middleware/setUpPrisonerAuth.ts b/server/middleware/setUpPrisonerAuth.ts
@@ -72,6 +72,7 @@ index 0000000..e1df309
 +  clientId: 'VALUE_HERE',
 +  clientSecret: 'VALUE_HERE',
 +  tokenMinimumLifespan: minutes(5),
++  scope: ['user.basic.read', 'user.establishment.read'],
 +})
 +
 +passport.use('prisoner-auth', prisonerAuth.passportStrategy())
