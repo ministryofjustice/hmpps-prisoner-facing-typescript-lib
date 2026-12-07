@@ -31,7 +31,7 @@ The default configuration relies on the following environment variables being pr
 - `PFS_SNS_AUDIT_ARN` - Audit SNS ARN
 
 ```typescript
-import { createAnalyticsService } from '@ministryofjustice/hmpps-audit-client'
+import { createAnalyticsService } from '@ministryofjustice/hmpps-prisoner-facing-web-analytics'
 
 // Configure from environment variables
 const auditService = createAnalyticsService(logger) // Where logger is a bunyan logger or console
@@ -42,7 +42,7 @@ const auditService = createAnalyticsService(logger) // Where logger is a bunyan 
 Alternatively, custom configuration can be provided
 
 ```typescript
-import { createAnalyticsService } from '@ministryofjustice/hmpps-audit-client'
+import { createAnalyticsService } from '@ministryofjustice/hmpps-prisoner-facing-web-analytics'
 
 // Configure from environment variables
 const auditService = createAnalyticsService(logger, {
