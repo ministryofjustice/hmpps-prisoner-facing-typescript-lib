@@ -14,6 +14,8 @@ export default class AnalyticsClient {
 
   private enabled: boolean
 
+  private serviceName: string
+
   constructor(
     config: WebAnalyticsConfig,
     private readonly logger: Logger | Console,
@@ -22,6 +24,7 @@ export default class AnalyticsClient {
     this.commonArn = config.commonArn
     this.analyticsArn = config.analyticsArn
     this.auditArn = config.auditArn
+    this.serviceName = config.serviceName
     this.snsClient = new SNSClient()
   }
 
@@ -51,7 +54,7 @@ export default class AnalyticsClient {
 
     const command = new PublishCommand({
       TopicArn: topicArn,
-      Message: JSON.stringify({ ...message, details: JSON.stringify(message.details) }),
+      Message: JSON.stringify({ ...message, service: this.serviceName, details: JSON.stringify(message.details) }),
     })
     try {
       const publishResponse = await this.snsClient.send(command)

@@ -21,6 +21,7 @@ const DEFAULT_CONFIG = {
   commonArn: get('PFS_SNS_COMMON_ARN', '', true),
   analyticsArn: get('PFS_SNS_ANALYTICS_ARN', '', true),
   auditArn: get('PFS_SNS_AUDIT_ARN', '', true),
+  serviceName: get('PFS_WEB_ANALYTICS_SERVICE_NAME', '', true),
 }
 
 /**
@@ -31,6 +32,7 @@ const DEFAULT_CONFIG = {
  * - `PFS_SNS_COMMON_ARN`: ARN of the common SNS queue, used to send events to Analytics and Audit
  * - `PFS_SNS_ANALYTICS_ARN`: ARN of the analytics SNS queue, used to send events to Analytics only
  * - `PFS_SNS_AUDIT_ARN`: ARN of the audit SNS queue, used to send events to Audit only
+ * - `PFS_WEB_ANALYTICS_SERVICE_NAME`: Name of the service sending events
  *
  *
  * @example
@@ -40,7 +42,13 @@ const DEFAULT_CONFIG = {
  *
  * @example
  * // Configure with explicit config
- * const analyticsClient = createAnalyticsService(logger, config)
+ * const auditService = createAnalyticsService(logger, {
+ *   enabled: true,
+ *   commonArn: '<SNS ARN>',
+ *   analyticsArn: '<SNS ARN>'.
+ *   auditArn: '<SNS ARN>',
+ *   serviceName: '<service name>'
+ * })
  */
 const createAnalyticsService = (
   logger: Logger | Console = console,
