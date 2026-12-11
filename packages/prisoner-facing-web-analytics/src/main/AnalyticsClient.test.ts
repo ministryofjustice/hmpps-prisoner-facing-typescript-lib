@@ -24,6 +24,7 @@ describe('Analytics Client', () => {
     subjectId: 'subject123',
     subjectType: 'CRN',
     correlationId: 'request-123',
+    service: 'test-service',
     // eslint-disable-next-line prettier/prettier
     details: "{\"extraDetails\":\"example\"}",
   }
@@ -33,6 +34,7 @@ describe('Analytics Client', () => {
     commonArn: 'common_topic',
     analyticsArn: 'analytics_only_topic',
     auditArn: 'audit_only_topic',
+    serviceName: 'test-service',
   }
 
   afterEach(() => {

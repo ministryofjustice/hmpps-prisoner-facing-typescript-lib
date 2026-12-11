@@ -18,4 +18,8 @@ export interface WebAnalyticsConfig {
    * ARN of the audit SNS queue, used to send events to Audit only
    */
   auditArn: string
+  /**
+   * Name of the service sending events.
+   */
+  serviceName: string
 }

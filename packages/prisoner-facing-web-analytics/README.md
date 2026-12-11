@@ -29,6 +29,7 @@ The default configuration relies on the following environment variables being pr
 - `PFS_SNS_COMMON_ARN` - Common SNS ARN
 - `PFS_SNS_ANALYTICS_ARN` - Analytics SNS ARN
 - `PFS_SNS_AUDIT_ARN` - Audit SNS ARN
+- `PFS_WEB_ANALYTICS_SERVICE_NAME` - name of the service that is sending events
 
 ```typescript
 import { createAnalyticsService } from '@ministryofjustice/hmpps-prisoner-facing-web-analytics'
@@ -44,12 +45,13 @@ Alternatively, custom configuration can be provided
 ```typescript
 import { createAnalyticsService } from '@ministryofjustice/hmpps-prisoner-facing-web-analytics'
 
-// Configure from environment variables
+// Custom configuration
 const auditService = createAnalyticsService(logger, {
-  enabled: false,
-  commonArn: '',
-  analyticsArn: ''.
-  auditArn: ''
+  enabled: true,
+  commonArn: '<SNS ARN>',
+  analyticsArn: '<SNS ARN>'.
+  auditArn: '<SNS ARN>',
+  serviceName: '<service name>'
 })
 ```
 
