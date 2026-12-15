@@ -1,6 +1,6 @@
 {
   "name": "@ministryofjustice/hmpps-prisoner-facing-web-analytics",
-  "version": "0.0.3",
+  "version": "0.0.4",
   "description": "Client for publishing to PFS Web Analytics SNS topics",
   "author": "hmpps-launchpad-devs",
   "license": "MIT",
